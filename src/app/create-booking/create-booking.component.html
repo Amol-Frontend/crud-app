@@ -1,0 +1,43 @@
+<div class="container border border-5 w-50 m-auto p-2">
+    <form #createBookingForm="ngForm" (ngSubmit)="createBooking(createBookingForm)">
+        <div class="mb-3">
+            <label for="id1" class="form-label">Customer Name</label>
+            <input type="text" class="form-control" id="id1" name="customerName" [(ngModel)]="bookingObj.customerName" required>
+        </div>
+        <!-- <div class="mb-3">
+            <label for="id2" class="form-label">Source</label>
+            <input type="email" class="form-control" id="id2" name="source" [(ngModel)]="bookingObj.source" required>
+        </div>
+        <div class="mb-3">
+            <label for="id3" class="form-label">Destination</label>
+            <input type="text" class="form-control" id="id3" name="destination" [(ngModel)]="bookingObj.destination" required>
+        </div> -->
+
+        <div class="mb-3">
+            <label for="id2" class="form-label">Source</label>
+            <select  class="form-select" id="id2" name="source" [(ngModel)]="bookingObj.source" required>
+                <option *ngFor="let source of sourceList" [value]="source.value">{{source.viewValue}}</option>
+            </select>
+         </div>  
+           <div class="mb-3">
+            <label for="id2" class="form-label">Destination</label>
+            <select  class="form-select" id="id3" name="destination" [(ngModel)]="bookingObj.destination" required>
+                <option *ngFor="let destination of destinationList" [value]="destination.value">{{destination.viewValue}}</option>
+            </select>
+         </div>   
+ 
+          <label for="id3" class="form-label me-2 my-2">Travel Class</label>
+        <div class="form-check form-check-inline" *ngFor="let option of travelClasses;let i=index">
+            <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" [value]="option" [(ngModel)]="bookingObj.travelClass">
+            <label class="form-check-label" for="inlineRadio1">{{option}}</label>
+        </div>
+
+         <div class="mb-3">
+            <label for="id3" class="form-label">Travel Date</label>
+            <input type="date" class="form-control" id="id3" name="travelDate" [(ngModel)]="bookingObj.travelDate" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+         <button type="button" class="btn btn-primary ms-2" [routerLink]="['/booking-list']">Back</button>
+    </form>
+</div>
