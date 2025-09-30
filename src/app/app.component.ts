@@ -12,4 +12,13 @@ import { BookingListComponent } from './booking-list/booking-list.component';
 })
 export class AppComponent {
   title = 'crud-app2';
+
+  constructor(){
+
+
+  }
+
+  ngOnInit(){
+    console.log("Inside App Component");
+  }
 }
